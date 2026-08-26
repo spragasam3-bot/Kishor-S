@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo Master - Modern Task Hub</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti for task completion celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Background Glow Orbs -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-badge">
+          <i data-lucide="check-circle-2"></i>
+        </div>
+        <div>
+          <h1 class="app-title">TaskFlow</h1>
+          <p class="app-subtitle">Persistent Workspace • Localhost</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span id="sync-status">Synced with tasks.txt</span>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats & Progress Card -->
+    <section class="stats-card glass-panel">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Total Tasks</span>
+          <span id="stat-total" class="stat-value">0</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-label">Pending</span>
+          <span id="stat-pending" class="stat-value text-amber">0</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-label">Completed</span>
+          <span id="stat-completed" class="stat-value text-emerald">0</span>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="progress-label">Completion Progress</span>
+          <span id="progress-percent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Action Section -->
+    <section class="input-section glass-panel">
+      <form id="add-task-form" class="task-form">
+        <div class="input-wrapper">
+          <i data-lucide="plus-circle" class="input-icon"></i>
+          <input 
+            type="text" 
+            id="task-input" 
+            placeholder="What needs to be done? (Press Enter to add)" 
+            autocomplete="off"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i data-lucide="plus"></i>
+          <span>Add Task</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Controls & Filters -->
+    <section class="controls-bar">
+      <div class="search-wrapper">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search tasks..." autocomplete="off">
+        <button id="clear-search" class="clear-search-btn hidden">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">
+          All <span class="tab-badge" id="badge-all">0</span>
+        </button>
+        <button class="filter-tab" data-filter="pending">
+          Pending <span class="tab-badge" id="badge-pending">0</span>
+        </button>
+        <button class="filter-tab" data-filter="completed">
+          Done <span class="tab-badge" id="badge-completed">0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Task List Container -->
+    <main class="tasks-container">
+      <div id="tasks-list" class="tasks-list">
+        <!-- Tasks dynamically rendered here -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state glass-panel hidden">
+        <div class="empty-icon-wrap">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <h3 id="empty-title">All caught up!</h3>
+        <p id="empty-desc">No tasks remaining. Add one above to get organized.</p>
+      </div>
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span class="file-badge">
+          <i data-lucide="file-text"></i> tasks.txt
+        </span>
+      </div>
+      <div class="footer-right">
+        <button id="clear-completed-btn" class="btn btn-ghost text-rose hidden">
+          <i data-lucide="trash-2"></i>
+          <span>Clear Completed</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
